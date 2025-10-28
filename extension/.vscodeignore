@@ -1,0 +1,7 @@
+**/*.ts
+out/
+node_modules/
+.git
+.gitignore
+README.md
+vsc-extension-quickstart.md
