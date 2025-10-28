@@ -1,0 +1,51 @@
+{
+  "name": "claude-code-vscode",
+  "displayName": "Claude Code",
+  "description": "VS Code integration for Claude Code sessions with real-time log viewing",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claude.openPanel",
+        "title": "Claude: Open Session Panel"
+      },
+      {
+        "command": "claude.selectSession",
+        "title": "Claude: Select Session Log"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "claude.openPanel",
+        "key": "ctrl+shift+l",
+        "mac": "cmd+shift+l"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "package": "vsce package",
+    "test": "echo 'No tests yet'"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "chokidar": "^3.5.3",
+    "marked": "^11.0.0"
+  }
+}
