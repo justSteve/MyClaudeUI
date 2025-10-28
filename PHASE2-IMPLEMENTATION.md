@@ -6,34 +6,37 @@ Phase 2 has been successfully implemented. The File Watcher Viewer provides real
 ## What Was Built
 
 ### 1. Core Module: `src/log-viewer.ts`
+
 A complete `LogViewer` class that:
 
-- **File Watching**: Uses `chokidar` to reliably detect log file changes with debouncing (50ms stabilization)
-- **Markdown Rendering**: Renders markdown to terminal using `marked` + `marked-terminal`
-- **Terminal UI**:
-  - Real-time rendering of log content
-  - Auto-scroll to latest content (toggleable)
-  - Status bar showing file path, line count, and scroll percentage
-  - Proper terminal control sequences (cursor, screen clearing)
-- **Keyboard Controls**:
-  - `q` - Quit viewer
-  - `r` - Reload/refresh current view
-  - `a` - Toggle auto-scroll mode
-  - `↑/↓` - Manual scroll up/down (disables auto-scroll)
-- **Performance**:
-  - Debounced rendering (100ms default)
-  - Only re-renders on content changes
-  - Efficient terminal output handling
+* **File Watching**: Uses `chokidar` to reliably detect log file changes with debouncing (50ms stabilization)
+* **Markdown Rendering**: Renders markdown to terminal using `marked` + `marked-terminal`
+* **Terminal UI**:
+  * Real-time rendering of log content
+  * Auto-scroll to latest content (toggleable)
+  * Status bar showing file path, line count, and scroll percentage
+  * Proper terminal control sequences (cursor, screen clearing)
+* **Keyboard Controls**:
+  * `q` - Quit viewer
+  * `r` - Reload/refresh current view
+  * `a` - Toggle auto-scroll mode
+  * `↑/↓` - Manual scroll up/down (disables auto-scroll)
+* **Performance**:
+  * Debounced rendering (100ms default)
+  * Only re-renders on content changes
+  * Efficient terminal output handling
 
 ### 2. Test Script: `src/test-viewer.ts`
+
 Comprehensive test that:
 
-- Creates a realistic session log with 6 entries
-- Simulates actual logging workflow with timestamps
-- Demonstrates viewer launching from terminal
-- Includes usage documentation
+* Creates a realistic session log with 6 entries
+* Simulates actual logging workflow with timestamps
+* Demonstrates viewer launching from terminal
+* Includes usage documentation
 
 ### 3. Dependencies Added
+
 ```json
 {
   "chokidar": "^3.5.3",      // Reliable file watching
@@ -43,6 +46,7 @@ Comprehensive test that:
 ```
 
 ### 4. npm Scripts
+
 ```json
 {
   "watch-session": "ts-node src/log-viewer.ts",

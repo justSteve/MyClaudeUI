@@ -16,47 +16,53 @@ We've successfully built a session logger that writes markdown logs to `.claude/
 ## Tasks Checklist
 
 ### 1. Dependencies
-- [ ] Add `chokidar` for file watching: `npm install chokidar @types/chokidar`
-- [ ] Add `marked-terminal` for markdown rendering: `npm install marked-terminal marked @types/marked`
-- [ ] Add `blessed` or similar for terminal UI (optional): `npm install blessed @types/blessed`
+
+* [ ] Add `chokidar` for file watching: `npm install chokidar @types/chokidar`
+* [ ] Add `marked-terminal` for markdown rendering: `npm install marked-terminal marked @types/marked`
+* [ ] Add `blessed` or similar for terminal UI (optional): `npm install blessed @types/blessed`
 
 ### 2. Core Viewer Module (`src/log-viewer.ts`)
-- [ ] Create `LogViewer` class
-- [ ] Implement file watcher using `chokidar`
-- [ ] Read and parse markdown content
-- [ ] Render markdown to terminal using `marked-terminal`
-- [ ] Handle file updates (debounced to avoid flicker)
-- [ ] Auto-scroll to latest content
-- [ ] Error handling for missing files
+
+* [ ] Create `LogViewer` class
+* [ ] Implement file watcher using `chokidar`
+* [ ] Read and parse markdown content
+* [ ] Render markdown to terminal using `marked-terminal`
+* [ ] Handle file updates (debounced to avoid flicker)
+* [ ] Auto-scroll to latest content
+* [ ] Error handling for missing files
 
 ### 3. Terminal UI Features
-- [ ] Clear screen and re-render on updates
-- [ ] Show file path being watched in header
-- [ ] Display "Last updated" timestamp
-- [ ] Show "Watching..." indicator
-- [ ] Handle terminal resize events
+
+* [ ] Clear screen and re-render on updates
+* [ ] Show file path being watched in header
+* [ ] Display "Last updated" timestamp
+* [ ] Show "Watching..." indicator
+* [ ] Handle terminal resize events
 
 ### 4. Keyboard Controls
-- [ ] `q` - Quit viewer
-- [ ] `r` - Force reload
-- [ ] `↑/↓` - Manual scroll (if using blessed)
-- [ ] `Ctrl+C` - Exit gracefully
+
+* [ ] `q` - Quit viewer
+* [ ] `r` - Force reload
+* [ ] `↑/↓` - Manual scroll (if using blessed)
+* [ ] `Ctrl+C` - Exit gracefully
 
 ### 5. CLI Interface
-- [ ] Create executable script: `src/watch-session.ts`
-- [ ] Accept log file path as argument
-- [ ] If no argument, watch most recent log file
-- [ ] Add to package.json scripts:
+
+* [ ] Create executable script: `src/watch-session.ts`
+* [ ] Accept log file path as argument
+* [ ] If no argument, watch most recent log file
+* [ ] Add to package.json scripts:
   ```json
   "watch-session": "ts-node src/watch-session.ts"
   ```
 
 ### 6. Integration Testing
-- [ ] Test: Run logger in one terminal, viewer in another
-- [ ] Test: Verify updates appear in real-time
-- [ ] Test: Check latency (<100ms)
-- [ ] Test: Keyboard controls work
-- [ ] Test: Graceful handling of viewer starting before log exists
+
+* [ ] Test: Run logger in one terminal, viewer in another
+* [ ] Test: Verify updates appear in real-time
+* [ ] Test: Check latency (<100ms)
+* [ ] Test: Keyboard controls work
+* [ ] Test: Graceful handling of viewer starting before log exists
 
 ## Implementation Notes
 
@@ -107,9 +113,10 @@ If blessed/marked-terminal is complex, start simpler:
 ## Next Steps After Phase 2
 
 **Phase 3: Integration**
-- Hook into actual Claude Code sessions
-- Create VS Code extension
-- Bidirectional navigation
+
+* Hook into actual Claude Code sessions
+* Create VS Code extension
+* Bidirectional navigation
 
 ## Quick Start for Next Agent
 
