@@ -103,49 +103,50 @@ project-root/
 ### Phased Implementation
 
 **Phase 1: Core Server**
+
 1. Scaffold + Config (30 min)
-   - Project setup with TypeScript, Vitest
-   - Configuration loading system
-   - Basic logging infrastructure
-   - Smoke test: server starts and stops
+   * Project setup with TypeScript, Vitest
+   * Configuration loading system
+   * Basic logging infrastructure
+   * Smoke test: server starts and stops
 
 2. Session Management (2-3 hours)
-   - Session state model
-   - Basic lifecycle (create, persist, restore)
-   - File-based session logs (markdown)
-   - Tests: create session, write message, persist, restore
+   * Session state model
+   * Basic lifecycle (create, persist, restore)
+   * File-based session logs (markdown)
+   * Tests: create session, write message, persist, restore
 
 3. Protocol + WebSocket (2-3 hours)
-   - WebSocket server setup
-   - JSON message parsing
-   - Basic request/response
-   - Connection management
-   - Tests: connect, send message, receive response, disconnect
+   * WebSocket server setup
+   * JSON message parsing
+   * Basic request/response
+   * Connection management
+   * Tests: connect, send message, receive response, disconnect
 
 4. PTY Integration (3-4 hours)
-   - `node-pty` integration
-   - Ring buffer for command outputs
-   - Command boundary detection (simple first)
-   - Tests: capture command output, parse metadata
+   * `node-pty` integration
+   * Ring buffer for command outputs
+   * Command boundary detection (simple first)
+   * Tests: capture command output, parse metadata
 
 5. Capture System (2-3 hours)
-   - Hotkey detection via terminal input
-   - Buffer extraction on trigger
-   - Send via protocol
-   - Tests: trigger capture, format message
+   * Hotkey detection via terminal input
+   * Buffer extraction on trigger
+   * Send via protocol
+   * Tests: trigger capture, format message
 
 6. Integration Testing (2 hours)
-   - End-to-end: start server, connect, capture, log
-   - Error scenarios: crash recovery, bad input
-   - Manual testing with real terminal
+   * End-to-end: start server, connect, capture, log
+   * Error scenarios: crash recovery, bad input
+   * Manual testing with real terminal
 
 ### What to Defer
 
-- VS Code extension (separate phase)
-- Auto-capture patterns (start with manual only)
-- Advanced command boundary detection (heuristics later)
-- Performance optimization (profile first)
-- Multi-client master election (start single-client)
+* VS Code extension (separate phase)
+* Auto-capture patterns (start with manual only)
+* Advanced command boundary detection (heuristics later)
+* Performance optimization (profile first)
+* Multi-client master election (start single-client)
 
 ## Testing Strategy
 

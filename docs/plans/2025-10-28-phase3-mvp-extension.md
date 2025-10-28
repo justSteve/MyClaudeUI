@@ -13,7 +13,9 @@
 ## Preparation
 
 ### Before Starting Tasks
+
 1. Ensure you have VS Code development tools installed:
+
    ```bash
    npm install -g @vscode/vsce  # For packaging extension
    ```
@@ -33,20 +35,21 @@
 
 ## Task 1: Project Setup and Package Configuration
 
-**Files:**
+### Files:
+
 - Create: `extension/package.json`
 - Create: `extension/tsconfig.json`
 - Create: `extension/src/extension.ts` (skeleton)
 - Modify: `/root/projects/buildClaudeUI/package.json` (add workspace)
 
-**Step 1: Create extension directory structure**
+### Step 1: Create extension directory structure
 
 ```bash
 mkdir -p extension/src/panel extension/src/logger extension/src/webview extension/src/types
 cd extension
 ```
 
-**Step 2: Create extension/package.json**
+### Step 2: Create extension/package.json
 
 ```json
 {
@@ -102,7 +105,7 @@ cd extension
 }
 ```
 
-**Step 3: Create extension/tsconfig.json**
+### Step 3: Create extension/tsconfig.json
 
 ```json
 {
@@ -125,7 +128,7 @@ cd extension
 }
 ```
 
-**Step 4: Install dependencies**
+### Step 4: Install dependencies
 
 ```bash
 cd extension
@@ -134,7 +137,7 @@ npm install
 
 Expected output: Dependencies installed successfully.
 
-**Step 5: Commit**
+### Step 5: Commit
 
 ```bash
 cd /root/projects/buildClaudeUI
@@ -146,11 +149,11 @@ git commit -m "feat: initialize VS Code extension project structure"
 
 ## Task 2: Extension Entry Point and Activation
 
-**Files:**
+### Files:
 - Create: `extension/src/extension.ts`
 - Create: `extension/src/types.ts`
 
-**Step 1: Create types.ts with shared interfaces**
+### Step 1: Create types.ts with shared interfaces
 
 ```typescript
 // extension/src/types.ts
@@ -175,7 +178,7 @@ export interface PanelMessage {
 }
 ```
 
-**Step 2: Create extension.ts entry point**
+### Step 2: Create extension.ts entry point
 
 ```typescript
 // extension/src/extension.ts
@@ -233,7 +236,7 @@ export function deactivate() {
 }
 ```
 
-**Step 3: Verify TypeScript configuration works**
+### Step 3: Verify TypeScript configuration works
 
 ```bash
 cd extension
@@ -242,7 +245,7 @@ npm run build
 
 Expected output: Compiles successfully with no errors.
 
-**Step 4: Verify dist/extension.js created**
+### Step 4: Verify dist/extension.js created
 
 ```bash
 ls -lh extension/dist/extension.js
@@ -261,10 +264,10 @@ git commit -m "feat: add extension entry point and command registration"
 
 ## Task 3: Log Watcher Implementation
 
-**Files:**
+### Files:
 - Create: `extension/src/logger/watcher.ts`
 
-**Step 1: Create log watcher**
+### Step 1: Create log watcher
 
 This component discovers project logs and watches for changes.
 
@@ -496,7 +499,7 @@ export class LogWatcher {
 }
 ```
 
-**Step 2: Build and verify**
+### Step 2: Build and verify
 
 ```bash
 cd extension
@@ -505,7 +508,7 @@ npm run build
 
 Expected output: Compiles successfully.
 
-**Step 3: Commit**
+### Step 3: Commit
 
 ```bash
 cd /root/projects/buildClaudeUI
@@ -517,10 +520,10 @@ git commit -m "feat: add log file watcher with project discovery"
 
 ## Task 4: WebView Panel Provider
 
-**Files:**
+### Files:
 - Create: `extension/src/panel/provider.ts`
 
-**Step 1: Create panel provider**
+### Step 1: Create panel provider
 
 ```typescript
 // extension/src/panel/provider.ts
@@ -839,11 +842,11 @@ git commit -m "feat: add VS Code webview panel provider with file watching"
 
 ## Task 5: Create .vscodeignore and prepare for testing
 
-**Files:**
+### Files:
 - Create: `extension/.vscodeignore`
 - Create: `extension/.gitignore`
 
-**Step 1: Create .vscodeignore**
+### Step 1: Create .vscodeignore
 
 ```
 **/*.ts
@@ -855,7 +858,7 @@ README.md
 vsc-extension-quickstart.md
 ```
 
-**Step 2: Create extension/.gitignore**
+### Step 2: Create extension/.gitignore
 
 ```
 node_modules/
@@ -863,7 +866,7 @@ dist/
 *.vsix
 ```
 
-**Step 3: Verify directory structure**
+### Step 3: Verify directory structure
 
 ```bash
 find extension -type f -name "*.ts" -o -name "*.json" | grep -v node_modules | sort
@@ -879,7 +882,7 @@ extension/package.json
 extension/tsconfig.json
 ```
 
-**Step 4: Commit**
+### Step 4: Commit
 
 ```bash
 cd /root/projects/buildClaudeUI
@@ -891,10 +894,10 @@ git commit -m "chore: add VS Code extension ignores"
 
 ## Task 6: Test Extension with VS Code Debug
 
-**Files:**
+### Files:
 - None (testing existing code)
 
-**Step 1: Launch VS Code in debug mode**
+### Step 1: Launch VS Code in debug mode
 
 ```bash
 cd extension
@@ -903,11 +906,11 @@ npm run build
 
 Expected: Builds successfully.
 
-**Step 2: Verify main extension entry point**
+### Step 2: Verify main extension entry point
 
 The extension is configured to auto-activate (`onStartupFinished`), so it will start when VS Code opens.
 
-**Step 3: Manual test checklist**
+### Step 3: Manual test checklist
 
 When you open this extension in VS Code (via `F5` or Code > Run Extension):
 
@@ -917,7 +920,7 @@ When you open this extension in VS Code (via `F5` or Code > Run Extension):
 - ✅ "Select Session" button appears and is clickable
 - ✅ Webview shows basic styling (dark background, light text)
 
-**Step 4: If no logs exist, create a test log**
+### Step 4: If no logs exist, create a test log
 
 ```bash
 cd /root/projects/buildClaudeUI
@@ -938,10 +941,10 @@ git commit -m "feat: complete MVP extension with panel and file watching"
 
 ## Task 7: Create README for extension
 
-**Files:**
+### Files:
 - Create: `extension/README.md`
 
-**Step 1: Create extension/README.md**
+### Step 1: Create extension/README.md
 
 ```markdown
 # Claude Code VS Code Extension
@@ -1020,7 +1023,7 @@ Press F5 in VS Code
 MIT
 ```
 
-**Step 2: Commit**
+### Step 2: Commit
 
 ```bash
 cd /root/projects/buildClaudeUI
@@ -1051,9 +1054,11 @@ You now have a complete MVP VS Code extension that:
 - `extension/README.md` - Documentation
 
 ### Build Status
+
 All code compiles to `extension/dist/extension.js`.
 
 ### Next Steps (Phase 4+)
+
 1. Terminal capture integration
 2. Send message functionality
 3. Markdown syntax highlighting
@@ -1068,8 +1073,8 @@ Plan is complete and saved. Ready to implement?
 
 **Two execution options:**
 
-**1. Subagent-Driven (this session)** - I dispatch fresh subagent per task, code review between tasks, fast iteration with quality gates
+1. **Subagent-Driven (this session)** - I dispatch fresh subagent per task, code review between tasks, fast iteration with quality gates
 
-**2. Separate Session** - You open new session in worktree and run `superpowers:executing-plans` independently
+2. **Separate Session** - You open new session in worktree and run `superpowers:executing-plans` independently
 
 **Which approach would you prefer?**
