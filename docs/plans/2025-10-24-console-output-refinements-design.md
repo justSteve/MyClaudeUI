@@ -1,6 +1,6 @@
 # Claude Code Console Output Refinements Design
 
-**Date:** 2024-10-24
+**Date:** 2025-10-24
 **Status:** Approved
 **Type:** Feature Design
 
@@ -81,6 +81,255 @@ IDE Protocol approach - Claude Code operates as a server process that IDEs and t
 - `Ctrl+L` - Clear screen, preserve history
 - Smart prompt return after review
 
+## Interactive Output
+
+### Problem: Copy-Paste Friction
+
+Claude's responses frequently contain paths, commands, and code references that users must:
+1. Carefully select character-by-character
+2. Copy without missing characters
+3. Paste into appropriate context (terminal, file explorer, editor)
+
+This manual process is error-prone and breaks flow. The solution: **make console output actionable**.
+
+### Design Principles
+
+1. **Direct manipulation:** Click to act, don't copy-paste
+2. **Context awareness:** Different elements have appropriate actions
+3. **Safety confirmations:** Destructive actions require confirmation
+4. **Visual affordances:** Clear indication of interactive elements
+5. **Keyboard accessible:** All interactions available via keyboard
+
+### Interactive Elements
+
+#### 1. File Paths
+**Visual:** Underlined on hover, folder icon prefix
+**Click action:**
+- VS Code: Open file/folder in explorer
+- Terminal: Execute `cd` to that path
+- With line number (file.ts:42): Jump to line
+
+**Examples:**
+```
+/root/projects/buildClaudeUI  → Click to navigate
+src/server.ts:127             → Click to open at line 127
+```
+
+#### 2. Commands
+**Visual:** Code block with copy/run icons
+**Click action:**
+- Copy icon: Copy to clipboard
+- Run icon: Execute in terminal (with confirmation)
+- Cmd+Click: Copy without executing
+
+**Examples:**
+```bash
+npm install @anthropic-ai/claude-code
+[Copy] [Run]
+```
+
+**Safety prompt for destructive commands:**
+```
+Execute: rm -rf dist/
+[Cancel] [Copy] [Run]
+```
+
+#### 3. Code References
+**Visual:** Badge with filename, hover shows snippet
+**Click action:**
+- Jump to definition
+- Open in split editor
+- Show in explorer
+
+**Examples:**
+```
+The connectToServer function in src/services/process.ts:712
+└─ Click "src/services/process.ts:712" to jump
+```
+
+#### 4. URLs
+**Visual:** Standard link styling
+**Click action:**
+- Open in default browser
+- Cmd+Click for internal links
+
+#### 5. Git References
+**Visual:** Badge with commit/branch styling
+**Click action:**
+- Show commit details
+- Checkout branch
+- Open on GitHub
+
+**Examples:**
+```
+See commit 9e3b0e9 for details
+└─ Click to view commit diff
+```
+
+### Implementation by Client
+
+#### VS Code Extension
+
+**Full HTML interactivity:**
+```typescript
+interface InteractiveElement {
+  type: 'path' | 'command' | 'code-ref' | 'url' | 'git-ref'
+  text: string
+  action: {
+    primary: Action      // Click action
+    secondary?: Action   // Cmd+Click action
+    menu?: Action[]      // Right-click menu
+  }
+  safety?: 'confirm' | 'warn' | 'safe'
+}
+```
+
+**Rendering:**
+- Custom webview with event handlers
+- VS Code URI scheme for internal navigation
+- Security: Commands run through confirmation layer
+
+#### Modern Terminals (OSC 8 Hyperlinks)
+
+**Standard support in:**
+- iTerm2, Terminal.app (macOS)
+- Windows Terminal
+- GNOME Terminal, Konsole (Linux)
+- tmux 3.2+
+
+**Format:**
+```bash
+\e]8;;file:///root/projects/buildClaudeUI\e\\Click me!\e]8;;\e\\
+```
+
+**Actions:**
+- `file://` - Open in default editor/explorer
+- `vscode://` - Open in VS Code
+- Custom schemes for commands: `claude-exec://command`
+
+#### Legacy Terminal Fallback
+
+**For terminals without OSC 8:**
+- Show reference numbers in square brackets
+- Interactive menu after response
+
+**Example:**
+```
+Navigate to /root/projects/buildClaudeUI [1]
+Run: npm install [2]
+
+[1] cd /root/projects/buildClaudeUI
+[2] npm install
+
+Type number to copy command, or 'q' to continue
+>
+```
+
+### Protocol Extensions
+
+**Enhanced message format includes interactivity metadata:**
+
+```json
+{
+  "method": "conversation.responseChunk",
+  "params": {
+    "content": "Navigate to src/server.ts:127",
+    "interactive": [
+      {
+        "type": "code-ref",
+        "range": [13, 30],  // Character positions
+        "target": {
+          "file": "src/server.ts",
+          "line": 127
+        },
+        "actions": {
+          "primary": "jump-to-line",
+          "menu": ["open-split", "show-in-explorer"]
+        }
+      }
+    ]
+  }
+}
+```
+
+### User Settings
+
+```yaml
+interactive:
+  enabled: true
+  paths:
+    action: "navigate"  # or "copy"
+    confirmNavigation: false
+  commands:
+    action: "copy"      # or "run", "prompt"
+    confirmExecution: true
+    dangerousPatterns:  # Require confirmation
+      - "rm -rf"
+      - "DROP TABLE"
+      - "git push --force"
+  codeRefs:
+    openInSplit: false
+    revealInExplorer: true
+  terminal:
+    useOSC8: true       # Use terminal hyperlinks
+    fallbackMenu: true  # Show numbered menu if unsupported
+```
+
+### Visual Design
+
+**VS Code Panel:**
+```
+┌─────────────────────────────────────────┐
+│ Claude                            [×] │
+├─────────────────────────────────────────┤
+│                                         │
+│ ## Claude                               │
+│ I've created the file at:               │
+│                                         │
+│ 📂 /root/projects/buildClaudeUI/        │
+│    src/server.ts                        │
+│    └─ Click to open                     │
+│                                         │
+│ Run this to start:                      │
+│ ┌─────────────────────────────┐         │
+│ │ npm run dev              [⎘][▶]│      │
+│ └─────────────────────────────┘         │
+│                                         │
+│ See connectToServer in                  │
+│ src/services/process.ts:712             │
+│ └─ Hover for preview                    │
+│                                         │
+└─────────────────────────────────────────┘
+```
+
+**Hover states:**
+- Paths: Show "Open in explorer" / "Navigate here"
+- Commands: Show "Copy" / "Run"
+- Code refs: Show 5-line code snippet
+
+### Benefits
+
+1. **Eliminates copy-paste errors:** One click vs careful selection
+2. **Reduces context switching:** Actions in-place
+3. **Faster workflow:** Navigate directly to files/folders
+4. **Better discoverability:** Visual cues show available actions
+5. **Safety:** Confirmations prevent accidents
+
+### Success Metrics
+
+1. **Adoption:** >60% of paths/commands interacted with vs copied
+2. **Error reduction:** 90% fewer "file not found" from paste errors
+3. **Time savings:** 3-5 seconds per interaction vs manual copy-paste
+4. **User satisfaction:** Measured via feedback surveys
+
+### Future Enhancements
+
+- **Smart suggestions:** "Did you mean to cd here?" prompts
+- **Batch actions:** Select multiple paths/commands to act on
+- **Custom handlers:** User-defined actions for patterns
+- **Cross-session:** Reference paths from previous sessions
+- **Mobile:** Touch-optimized interactions for mobile clients
+
 ## Logging System
 
 ### File Organization
@@ -88,13 +337,13 @@ IDE Protocol approach - Claude Code operates as a server process that IDEs and t
 **Hybrid structure (Year-Month/Project/Session):**
 ```
 .claude/logs/
-├── 2024-10/
+├── 2025-10/
 │   ├── buildClaudeUI/
-│   │   ├── 2024-10-24-1430-terminal-integration.md
-│   │   ├── 2024-10-24-1545-output-refinements.md
-│   │   └── 2024-10-24-1630-implementation.md
+│   │   ├── 2025-10-24-1430-terminal-integration.md
+│   │   ├── 2025-10-24-1545-output-refinements.md
+│   │   └── 2025-10-24-1630-implementation.md
 │   └── another-project/
-│       └── 2024-10-24-1000-bugfix-auth.md
+│       └── 2025-10-24-1000-bugfix-auth.md
 ```
 
 ### Session Files
@@ -120,7 +369,7 @@ Here's my response about improvements...
 ```markdown
 ---
 session_id: uuid-here
-started: 2024-10-24T14:30:00Z
+started: 2025-10-24T14:30:00Z
 project: buildClaudeUI
 model: claude-opus-4-1
 topic: "Console output refinements"
@@ -218,12 +467,15 @@ output:
 - Markdown rendering
 - Keyboard shortcuts
 - Focus management
+- Interactive elements (paths, commands, code refs)
+- Click handlers and safety confirmations
 
 ### Phase 3: Terminal Enhancement (Week 5)
 - Pager integration
 - Smart scrolling
+- OSC 8 hyperlink support
+- Legacy fallback menu
 - Cross-platform testing
-- Fallback modes
 
 ### Phase 4: Extended Features (Week 6+)
 - Vim/Neovim plugin
@@ -274,8 +526,9 @@ output:
 2. **Persistent history:** All sessions automatically logged
 3. **Rich formatting:** Markdown with metadata preserved
 4. **IDE integration:** First-class VS Code experience
-5. **Backward compatible:** No disruption to existing workflows
-6. **Multi-client:** Switch between terminal and IDE seamlessly
+5. **Interactive output:** Click to navigate, no copy-paste errors
+6. **Backward compatible:** No disruption to existing workflows
+7. **Multi-client:** Switch between terminal and IDE seamlessly
 
 ## Success Criteria
 
@@ -285,6 +538,8 @@ output:
 4. VS Code panel updates in real-time during streaming
 5. Zero data loss during client disconnection
 6. Markdown logs are valid and well-formatted
+7. >60% of paths/commands interacted with vs manually copied
+8. Interactive elements render correctly across all supported clients
 
 ## Future Extensions
 

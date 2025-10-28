@@ -1,0 +1,450 @@
+I built "Claude Code Viewer" - neat GUI viewer for Claude Code
+I built this with Claude
+1.00
+
+0:11 / 0:37
+
+
+
+
+Hi everyone,
+
+While using Claude Code, I had an inconvenience that I'm sure others have felt, the markdown output in the terminal is just not very readable. I kept thinking, "I wish I could see this like the claude desktop app," so I'm sharing a tool I built for myself to solve this.
+
+It's a simple, read-only app for viewing your Claude Code sessions.
+
+Here are the main features of this app
+
+---
+
+Clean Markdown Output
+
+The main purpose is just to see Claude's markdown output nicely, like we use normal LLM web services. The usual terminal output just wasn’t comfortable to look at for me, especially when I was trying to read through Claude’s implementation plan.
+
+Collapsible Tool-Calling Sections
+
+I made the repetitive tool-calling sections collapsible because markdown part was much important. Collapsing them keeps the focus on what matters.
+
+Real-Time Sync
+
+It also syncs in real-time, which means you don't have to keep refreshing or reopening anything. This was important for my own workflow—jumping back and forth between terminal and viewer felt seamless.
+
+Session Browser with Hover Preview
+
+What bothered me was that you have to actually open every session to see what's inside. With claude --resume, you can't preview the content, so you end up checking each one until you find what you want.
+
+Bidirectional Navigation Between Terminal and App
+
+Actually, this is the feature I personally find the most useful: seamless navigation between the terminal and the app. From inside a session, you can type !ccviewer (bash mode) to pop it open in the GUI. From the app, you can copy a resume command to jump right back into the terminal.
+
+(You can check this logic on the demo video. )
+
+---
+
+Repo: https://github.com/esc5221/claude-viewer
+
+(built this entire app using Claude Code)
+
+I've only tested and released it for macOS for now.
+
+# Install via Homebrew:
+brew tap esc5221/tap
+brew install --cask claude-code-viewer
+Have you run into any of the same problems I mentioned above?
+I'm curious if this tool actually helps with those issues for you, too.
+If you give it a try, let me know what you think, Thanks!
+
+
+Upvote
+67
+
+Downvote
+
+21
+Go to comments
+
+
+Share
+u/tonkotsu-ai avatar
+tonkotsu-ai
+•
+Promoted
+
+Be the tech lead of an entire team of coding agents. Try Tonkotsu FREE today.
+Download
+tonkotsu.ai
+Thumbnail image: Be the tech lead of an entire team of coding agents. Try Tonkotsu FREE today.
+Share your thoughts
+Sort by:
+
+Best
+
+Search Comments
+Expand comment search
+Comments Section
+u/Think_Berry_3087 avatar
+Think_Berry_3087
+•
+3mo ago
+This is cool, but honestly, if you’re already getting them talking. Surely it’s no more work to just have a text input in your GUI and hide the terminal altogether?
+
+
+
+Upvote
+4
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+UnknownEssence
+•
+3mo ago
+Lots of people have made extensions like that already
+
+
+Upvote
+4
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+CC_NHS
+•
+3mo ago
+looks cool. I think being read only severely limits it's use, at least for me.
+
+I do not have issues with Claude codes visibility, more with it's input box. and I am not really a vibe coder, so for me Claude code is in the terminal on the right inside the jetbrains ide. having an additional layer just to read it. honestly would just get in the way for me, If it was read and write though, it could potentially take is place on screen then :)
+
+if you can get write also, I think it could have a lot more potential:)
+
+
+
+Upvote
+2
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/Euphoric-Guava-5961 avatar
+Euphoric-Guava-5961
+OP
+•
+3mo ago
+I actually did consider adding input, but the main goal of this tool isn’t to move my whole terminal workflow into a GUI, it’s really just a read-only add-on for viewing.
+I am experimenting with web-based input separately (this project is really well made: https://github.com/coder/agentapi), so I’ll see how it goes.
+Thanks for the feedback!
+
+
+Upvote
+2
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/snow_schwartz avatar
+snow_schwartz
+•
+3mo ago
+Very cool. I want something like this in neovim. Weird how I am starting to want my cli tool to be more IDE like over time 🤔
+
+
+Upvote
+2
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+CarIcy6146
+•
+3mo ago
+Was actually wanting something like this last night, great timing. Thanks!
+
+
+Upvote
+2
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+drutyper
+•
+3mo ago
+Id definitely use this, is it available for WSL Ubuntu? Current stack is in Ubuntu so i can utilize my GPU for ML
+
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/Euphoric-Guava-5961 avatar
+Euphoric-Guava-5961
+OP
+•
+3mo ago
+It should work, since it’s Electron-based, But I haven’t tested it myself, since I don’t have the setup.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/anchorBrowser avatar
+anchorBrowser
+•
+Promoted
+
+Computer Vision Meets Browser Automation
+Try our agentic browser API for free
+Try our agentic browser API for free
+Try our agentic browser API for free
+anchorbrowser.io
+Sign Up
+u/dgdosen avatar
+dgdosen
+•
+3mo ago
+so one could just pipe claude output into a log file - and tails it for the same effect?
+
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/Euphoric-Guava-5961 avatar
+Euphoric-Guava-5961
+OP
+•
+3mo ago
+Yes, that’s basically what it does. It’s just a markdown viewer on top with some extra convenience features
+
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/dgdosen avatar
+dgdosen
+•
+3mo ago
+How do you get claude-code to pipe outoput?
+
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+SirSpock
+•
+3mo ago
+I suspect the author is using CC’s own session log files and just monitoring those.
+
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/Euphoric-Guava-5961 avatar
+Euphoric-Guava-5961
+OP
+•
+3mo ago
+Yeah exactly — I meant it gives the same effect, not that it literally pipes stdout.
+Under the hood,right, it’s just tailing Claude’s session log and rendering it in a markdown viewer.
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+sbk123493
+•
+3mo ago
+Are you getting this from the post hooks?
+
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/Euphoric-Guava-5961 avatar
+Euphoric-Guava-5961
+OP
+•
+3mo ago
+No, I’m just pulling it directly from the plain session logs, reading the logs stored in ~/.claude/projects.
+
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+sbk123493
+•
+3mo ago
+I see. Do you get all the lines, then? I thought not every line replied by Claude code is saved only a part of it or a summary is saved. Post hooks supposedly have all the necessary info.
+
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+SatoshiNotMe
+•
+3mo ago
+No, literally everything has to be saved, otherwise “—resume” wouldn’t work
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+StackOwOFlow
+•
+3mo ago
+nice quality of life booster, thanks
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+
+u/tigger04 avatar
+tigger04
+•
+3mo ago
+Looks cool, it it supposed to work alongside, or instead of, the Claude Code for VSCode extension?
+
+
+Upvote
+1
+
+Downvote
+
+Reply
+
+Award
+
+Share
+

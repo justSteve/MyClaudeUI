@@ -1,0 +1,32 @@
+{
+  "name": "claude-ui-improvements",
+  "version": "0.1.0",
+  "description": "Claude Code UI improvements - session logging and viewport",
+  "main": "index.js",
+  "scripts": {
+    "demo": "ts-node src/test-logger.ts",
+    "test-viewer": "ts-node src/test-viewer.ts",
+    "watch-session": "ts-node src/log-viewer.ts",
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "logging",
+    "markdown",
+    "viewport"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "chokidar": "^3.5.3",
+    "marked": "^11.0.0",
+    "marked-terminal": "^6.1.0"
+  }
+}

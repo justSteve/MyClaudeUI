@@ -1,0 +1,21 @@
+{
+  "permissionMode": "acceptEdits",
+  "allowedTools": [
+    "Bash(git:*)",
+    "Bash(npm:*)",
+    "Bash(mkdir:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(tree:*)",
+    "Bash(node:*)",
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep"
+  ],
+  "disallowedTools": [
+    "Bash(rm -rf:*)",
+    "Bash(sudo:*)"
+  ]
+}
