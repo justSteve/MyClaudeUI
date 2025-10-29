@@ -2,6 +2,7 @@
 
 import * as vscode from 'vscode'
 import * as path from 'path'
+import { marked } from 'marked'
 import { LogWatcher } from '../logger/watcher'
 
 export class ClaudePanel {
@@ -124,8 +125,13 @@ export class ClaudePanel {
    * Generate webview HTML
    */
   private getWebviewHtml(markdownContent: string): string {
-    // Escape content
-    const escapedContent = markdownContent.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+    // Parse markdown to HTML
+    let htmlContent: string
+    try {
+      htmlContent = marked.parse(markdownContent) as string
+    } catch (error) {
+      htmlContent = `<pre>${markdownContent.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>`
+    }
 
     return `<!DOCTYPE html>
 <html>
@@ -236,7 +242,7 @@ export class ClaudePanel {
     <button onclick="selectSession()">Select Session</button>
   </div>
   <div class="content">
-    ${escapedContent}
+    ${htmlContent}
   </div>
 
   <script>

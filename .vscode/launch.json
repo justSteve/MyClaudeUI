@@ -5,6 +5,7 @@
       "name": "Run Extension",
       "type": "extensionHost",
       "request": "launch",
+      "runtimeExecutable": "/root/.nvm/versions/node/v22.17.1/bin/node",
       "args": [
         "--extensionDevelopmentPath=${workspaceFolder}/extension"
       ],
